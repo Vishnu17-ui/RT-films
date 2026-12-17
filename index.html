@@ -16,6 +16,7 @@
    
 </head>
 <body>
+    <h1 class="sr-only">RT Films</h1>
    <!-- NAV SECTION -->
     <nav>
         <div class="logo">
@@ -34,8 +35,9 @@
         <!-- Menu -->
         <div class="menu">
             <ul>
-                <li><a class="active" href="index.html">Home</a></li>
+                <li><a class="active" href="index.html" aria-current="page">Home</a></li>
                 <li><a href="about.html">About</a></li>
+                <li><a href="collection.html">Collections</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li><a href="service.html">Services</a></li>
             </ul>
@@ -50,23 +52,14 @@
             <!-- Fallback image handled via CSS -->
         </video>
         
-       <div class="getin">
-    <button 
-        onclick="window.location.href='contact.html'"
-        class="get-in-touch-button">
-        Get in Touch
-    </button>
-    <br><br>
-</div>
-
-<div class="getin">
-    <button 
-        onclick="window.location.href='collection.html'"
-        class="get-in-touch-button">
-        View my collections
-    </button>
-    <br><br>
-</div>
+       <div class="hero-actions">
+            <button onclick="window.location.href='contact.html'" class="get-in-touch-button">
+                Get in Touch
+            </button>
+            <button onclick="window.location.href='collection.html'" class="get-in-touch-button">
+                View Collections
+            </button>
+       </div>
     </section>
 
     <!-- HERO2 SECTION WITH BACKGROUND VIDEO -->
