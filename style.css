@@ -124,10 +124,38 @@ nav {
 
 .menu {
     margin-left: auto;
+    display: flex;
+    align-items: center;
 }
 
 .menu a.menu-cta {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: clamp(12px, 1.7vw, 24px);
+    padding: 0 16px;
+    border: 1px solid var(--champagne);
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: filter 180ms ease, transform 180ms ease;
+}
+
+.menu a.menu-cta::after {
     display: none;
+}
+
+.menu a.menu-cta:hover {
+    color: var(--ink);
+    filter: brightness(1.06);
+    transform: translateY(-1px);
 }
 
 .menu a {
@@ -224,6 +252,10 @@ html[data-theme="light"] .theme-icon-sun {
     height: 100%;
     object-fit: cover;
     z-index: -2;
+}
+
+.hero.has-parallax .video-hp {
+    transform: translate3d(0, var(--hero-parallax-offset, 0px), 0) scale(1.06);
 }
 
 .hero::after {
@@ -888,6 +920,7 @@ html[data-theme="light"] .theme-icon-sun {
     }
 
     .menu {
+        display: block;
         position: absolute;
         top: 68px;
         left: 12px;
@@ -922,21 +955,9 @@ html[data-theme="light"] .theme-icon-sun {
         align-items: center;
         justify-content: center;
         margin: 4px 8px 8px;
-        border: 1px solid var(--champagne);
-        border-radius: 999px;
-        background: var(--champagne);
-        color: var(--ink);
+        padding: 14px 12px;
         font-size: 0.88rem;
-        font-weight: 700;
         letter-spacing: 0.08em;
-        text-decoration: none;
-        text-transform: uppercase;
-        transition: filter 180ms ease, transform 180ms ease;
-    }
-
-    .menu a.menu-cta:hover {
-        filter: brightness(1.06);
-        transform: translateY(-1px);
     }
 
     .menu a::after {
@@ -1095,5 +1116,9 @@ html[data-theme="light"] .theme-icon-sun {
 
     .scroll-cue-chevron {
         animation: none;
+    }
+
+    .hero.has-parallax .video-hp {
+        transform: none;
     }
 }

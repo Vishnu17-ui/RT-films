@@ -53,6 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     initializeMobileNavigation();
+    initializeHeroParallax();
     initializeGallery();
 });
 
@@ -104,6 +105,68 @@ function initializeMobileNavigation() {
         if (!event.matches) setMenuOpen(false);
         else setMenuOpen(isMenuOpen);
     });
+}
+
+function initializeHeroParallax() {
+    const hero = document.querySelector(".hero");
+    const video = hero?.querySelector(".video-hp");
+
+    if (!hero || !video) return;
+
+    const desktopPointer = window.matchMedia("(min-width: 769px) and (hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let enabled = false;
+    let frameId = null;
+    let heroDocumentTop = 0;
+
+    function updateParallax() {
+        frameId = null;
+        if (!enabled) return;
+
+        const bounds = hero.getBoundingClientRect();
+        const isVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+        if (!isVisible) return;
+
+        const distance = Math.max(window.scrollY - heroDocumentTop, 0);
+        const offset = Math.min(distance * 0.06, 24);
+        video.style.setProperty("--hero-parallax-offset", `${offset.toFixed(2)}px`);
+    }
+
+    function scheduleUpdate() {
+        if (!enabled || frameId !== null) return;
+        frameId = window.requestAnimationFrame(updateParallax);
+    }
+
+    function handleResize() {
+        heroDocumentTop = hero.getBoundingClientRect().top + window.scrollY;
+        scheduleUpdate();
+    }
+
+    function updateEligibility() {
+        const hasTouchInput = typeof navigator.maxTouchPoints === "number" && navigator.maxTouchPoints > 0;
+        const shouldEnable = desktopPointer.matches && !reducedMotion.matches && !hasTouchInput;
+        if (enabled === shouldEnable) return;
+
+        enabled = shouldEnable;
+        hero.classList.toggle("has-parallax", enabled);
+
+        if (enabled) {
+            heroDocumentTop = hero.getBoundingClientRect().top + window.scrollY;
+            window.addEventListener("scroll", scheduleUpdate, { passive: true });
+            window.addEventListener("resize", handleResize, { passive: true });
+            scheduleUpdate();
+        } else {
+            window.removeEventListener("scroll", scheduleUpdate);
+            window.removeEventListener("resize", handleResize);
+            if (frameId !== null) window.cancelAnimationFrame(frameId);
+            frameId = null;
+            video.style.removeProperty("--hero-parallax-offset");
+        }
+    }
+
+    desktopPointer.addEventListener("change", updateEligibility);
+    reducedMotion.addEventListener("change", updateEligibility);
+    updateEligibility();
 }
 
 function initializeGallery() {
