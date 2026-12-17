@@ -160,7 +160,6 @@ nav {
     transform: scaleX(1);
 }
 
-#menu-toggle,
 .hamburger {
     display: none;
 }
@@ -813,21 +812,29 @@ html[data-theme="light"] .theme-icon-sun {
     }
 
     .hamburger {
-        width: 34px;
-        height: 34px;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 auto;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 5px;
+        gap: 4px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--glass);
+        color: var(--ivory);
+        backdrop-filter: blur(14px);
         cursor: pointer;
+        touch-action: manipulation;
     }
 
     .hamburger span {
-        width: 22px;
+        width: 18px;
         height: 2px;
-        background: var(--ivory);
-        transition: 180ms ease;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform 180ms ease, opacity 180ms ease;
     }
 
     .menu {
@@ -836,12 +843,16 @@ html[data-theme="light"] .theme-icon-sun {
         left: 12px;
         width: calc(100% - 24px);
         max-height: 0;
-        overflow: hidden;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        visibility: hidden;
+        pointer-events: none;
         border: 1px solid transparent;
         border-radius: 16px;
         background: var(--nav-menu-bg);
         backdrop-filter: blur(18px);
-        transition: max-height 220ms ease, border-color 220ms ease;
+        transition: max-height 220ms ease, border-color 220ms ease, visibility 0s linear 220ms;
     }
 
     .menu ul {
@@ -859,9 +870,13 @@ html[data-theme="light"] .theme-icon-sun {
         display: none;
     }
 
-    #menu-toggle:checked ~ .menu {
-        max-height: 360px;
+    nav.menu-open .menu {
+        max-height: min(360px, calc(100vh - 88px));
+        max-height: min(360px, calc(100dvh - 88px));
         border-color: var(--line);
+        visibility: visible;
+        pointer-events: auto;
+        transition: max-height 220ms ease, border-color 220ms ease, visibility 0s;
     }
 
     .theme-toggle {
@@ -869,15 +884,15 @@ html[data-theme="light"] .theme-icon-sun {
         height: 42px;
     }
 
-    #menu-toggle:checked ~ .hamburger span:nth-child(1) {
+    nav.menu-open .hamburger span:nth-child(1) {
         transform: translateY(7px) rotate(45deg);
     }
 
-    #menu-toggle:checked ~ .hamburger span:nth-child(2) {
+    nav.menu-open .hamburger span:nth-child(2) {
         opacity: 0;
     }
 
-    #menu-toggle:checked ~ .hamburger span:nth-child(3) {
+    nav.menu-open .hamburger span:nth-child(3) {
         transform: translateY(-7px) rotate(-45deg);
     }
 
