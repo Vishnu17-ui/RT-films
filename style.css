@@ -887,10 +887,13 @@ html[data-theme="light"] .theme-icon-sun {
     nav {
         min-height: 68px;
         padding: 12px 20px;
+        justify-content: flex-start;
+        gap: 8px;
     }
 
     .logo {
         font-size: 1.05rem;
+        margin-right: auto;
     }
 
     .hamburger {
