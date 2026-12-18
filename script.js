@@ -38,6 +38,9 @@ function updateTheme(theme, persist = false) {
 updateTheme(currentTheme);
 
 document.addEventListener("DOMContentLoaded", () => {
+    const currentYear = document.getElementById("current-year");
+    if (currentYear) currentYear.textContent = String(new Date().getFullYear());
+
     const themeToggle = document.getElementById("theme-toggle");
     if (themeToggle) {
         updateTheme(currentTheme);
@@ -55,7 +58,25 @@ document.addEventListener("DOMContentLoaded", () => {
     initializeMobileNavigation();
     initializeHeroParallax();
     initializeGallery();
+    initializeContactForm();
 });
+
+function initializeContactForm() {
+    const form = document.querySelector(".contact-form form");
+    if (!form) return;
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = form.elements.name?.value.trim();
+        const email = form.elements.email?.value.trim();
+        const message = form.elements.message?.value.trim();
+        if (!name || !email || !message) return;
+
+        const subject = encodeURIComponent(`RT Films inquiry from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        window.location.href = `mailto:rtfilmsrare55@gmail.com?subject=${subject}&body=${body}`;
+    });
+}
 
 function initializeMobileNavigation() {
     const navigation = document.querySelector("nav");
