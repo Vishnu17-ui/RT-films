@@ -12,7 +12,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Joti+One&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
-    <title>rt-films</title>
+    <meta name="description" content="RT Films creates refined wedding photography and cinematic films that preserve life's rarest moments.">
+    <title>RT Films | Wedding Photography & Cinematic Stories</title>
     <link rel="stylesheet" href="style.css">
    
 </head>
@@ -60,21 +61,27 @@
             <source src="assets/landing.mp4" type="video/mp4">
             <!-- Fallback image handled via CSS -->
         </video>
-        
        <div class="hero-actions">
-            <button onclick="window.location.href='contact.html'" class="get-in-touch-button">
+            <button onclick="window.location.href='contact.html'" class="get-in-touch-button" type="button">
                 Get in Touch
             </button>
-            <button onclick="window.location.href='collection.html'" class="get-in-touch-button">
+            <button onclick="window.location.href='collection.html'" class="get-in-touch-button get-in-touch-button-secondary" type="button">
                 View Collections
             </button>
        </div>
-       <a class="scroll-cue" href="#hero2" aria-label="Scroll to explore the next section">
+       <a class="scroll-cue" href="#hero-caption" aria-label="Scroll to the hero caption">
             <span>Scroll to explore</span>
             <svg class="scroll-cue-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
                 <path d="m5 7.5 5 5 5-5"></path>
             </svg>
        </a>
+    </section>
+
+    <section class="hero-caption" id="hero-caption" aria-labelledby="hero-caption-title">
+        <div class="hero-caption-inner">
+            <h2 id="hero-caption-title">Love, held in light.</h2>
+            <p>Wedding photography &amp; cinema</p>
+        </div>
     </section>
 
     <!-- HERO2 SECTION WITH BACKGROUND VIDEO -->
@@ -114,22 +121,20 @@
       <div class="footer-col">
         <h3>Services</h3>
         <ul>
-          <li><a href="#">Wedding Photography</a></li>
-          <li><a href="#">Engagement Sessions</a></li>
-          <li><a href="#">Destination Weddings</a></li>
-          <li><a href="#">Wedding Films</a></li>
-          <li><a href="#">Albums & Prints</a></li>
+          <li><a href="service.html">Wedding Photography</a></li>
+          <li><a href="service.html">Engagement Sessions</a></li>
+          <li><a href="service.html">Destination Weddings</a></li>
+          <li><a href="service.html">Wedding Films</a></li>
+          <li><a href="collection.html">Albums &amp; Prints</a></li>
         </ul>
       </div>
     </div>
 
     <!-- Footer Bottom -->
     <div class="footer-bottom">
-      &copy; 2025 RT Films. All rights reserved. Made with <i class="fas fa-heart"></i> for timeless love.
+      &copy; <span id="current-year">2026</span> RT Films. All rights reserved. Made with <i class="fas fa-heart"></i> for timeless love.
     </div>
     </footer>
 
-</body>
-</html>
 </body>
 </html>
